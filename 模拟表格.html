@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>阅读放大镜 · 模拟表格</title>
+<style>body{font:16px "Microsoft YaHei";margin:4%;color:#16324b}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:6px 12px;text-align:left;border:1px solid #ccd8e4}th{background:#183e65;color:white}tr:nth-child(even){background:#eff6fa}tr:hover{background:#fff2bd}strong{color:#ab283a}input,button{padding:8px}</style>
+<h2>横向阅读练习</h2><p>全部为虚构数据。按住滚轮，从左到右核对编号、小数点和单位。松开后试试 F8，按 Esc 收起。</p>
+<p><input placeholder="试试输入文字"><button onclick="this.textContent='点击成功'">测试点击</button></p>
+<table><thead><tr><th>编号<th>姓名<th>科室<th>项目<th>结果<th>单位<th>状态<th>复核编号</thead><tbody></tbody></table>
+<script>for(let i=0;i<80;i++){
+const id=String(10001+i);
+const cells=[id,'模拟用户 '+(i+1),i%2?'内科':'外科','测试项目 '+(i%4+1),['0.05','0.50','5.00','5.08'][i%4],i%2?'mg/L':'mmol/L',i%3?'完成':'<strong>待复核</strong>',id];
+document.querySelector('tbody').insertRow().innerHTML=cells.map(v=>'<td>'+v+'</td>').join('');
+}</script></html>
